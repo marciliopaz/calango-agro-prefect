@@ -1,8 +1,6 @@
 # Calango Agro | Atividade 03 - Prefect
 
-Projeto-base para a disciplina de Orquestração de Workflows, inspirado na **Parte 2 (distribuído)** do Laboratório Encontro 05. Código dos flows dentro da imagem dos workers, **Prefect 3.7.6**, Postgres, pool Process e workers distribuídos em containers.
-
-> **IMPORTANTE:** o `carteira.csv` aqui é **DIDÁTICO/ILUSTRATIVO**. O enunciado menciona um arquivo fornecido, mas ele não acompanhou o conteúdo disponível. **Substitua o CSV pela carteira oficial do professor antes da entrega.** Os exemplos de coordenadas, limites e valores não representam apólices reais. Adapte só a estrutura de colunas caso o arquivo do professor use cabeçalhos diferentes.
+Projeto-base para a disciplina de Orquestração de Workflows, **Prefect 3.7.6**, Postgres, pool Process e workers distribuídos em containers.
 
 ## Arquitetura
 
@@ -106,7 +104,7 @@ Um município é consultado só uma vez mesmo com múltiplas apólices. Erro ind
 | Sem prova de decisão | Snapshot e resultados por run_id/data no Postgres persistente | Reconstitui entradas observadas e classificação; para larga escala, considerar retenção e imutabilidade. |
 | Chave exposta | Prefect Secret Block + exceções sanitizadas | Chave não fica no Git nem nos parâmetros das tasks e não é mostrada na URL dos erros. |
 
-## Evidências exigidas para Canvas
+## Evidências 
 
 O PDF **`evidencias.pdf` precisa ser capturado no seu ambiente real**. Cole prints em um editor (Word, LibreOffice, etc.) e exporte para PDF:
 
@@ -134,7 +132,7 @@ A credencial de Postgres neste Compose é **somente para laboratório local**; n
 
 ## Referências
 
-- Material da disciplina: *Atividade 03 - Prefect*, *Laboratório Encontro 05 - Prefect*, *Encontro 05 - Orquestração de Workflow*.
+- Material da disciplina: *Atividade 03 - Prefect*
 - [Prefect: deployments](https://www.prefect.io/docs/v3/concepts/deployments)
 - [Prefect: schedules](https://www.prefect.io/docs/v3/concepts/schedules)
 - [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
