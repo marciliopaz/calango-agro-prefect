@@ -1,12 +1,8 @@
 # Calango Agro | Atividade 03 - Prefect
 
-<<<<<<< Updated upstream
-Projeto-base para a disciplina de Orquestração de Workflows, **Prefect 3.7.6**, Postgres, pool Process e workers distribuídos em containers.
-=======
 Projeto acadêmico de orquestração de workflows, utilizando Prefect 3.7.6, Docker, PostgreSQL, Open-Meteo e OpenWeatherMap.
 
-## Conteúdo para entrega
->>>>>>> Stashed changes
+## Conteúdo
 
 - `flows/core.py`, `flows/coleta.py`, `flows/indenizacao.py`: regras, coleta e decisões.
 - `Dockerfile.worker`, `docker-compose.scheduler.yml`, `docker-compose.worker.yml`: infraestrutura.
@@ -100,23 +96,11 @@ A API Open-Meteo usa `past_days=30`, `forecast_days=7`, `daily=precipitation_sum
 | Falta de rastreabilidade | PostgreSQL com `run_id`, data, dados de coleta e decisões | Permite reconstruir os insumos e resultados por execução. |
 | Chave de API exposta | Prefect Secret Block e cuidado com logs | Evita versionar a credencial e exibi-la nos parâmetros do flow. |
 
-<<<<<<< Updated upstream
-## Evidências 
-
-O PDF **`evidencias.pdf` precisa ser capturado no seu ambiente real**. Cole prints em um editor (Word, LibreOffice, etc.) e exporte para PDF:
-
-- Server, Postgres, workers rodando; Work Pool com worker(s) Online.
-- Secret Block mascarado.
-- Coleta agendada às 06:00 com timezone America/Sao_Paulo.
-- Uma run de coleta, tasks paralelas, logs de suspeitos/falhas; se nenhum ocorrer de forma natural, descrever e executar teste controlado claramente identificado (não adulterar evidência).
-- Automation ativa, run de indenização disparada por ela, logs de indenizações e alertas (quando os dados reais satisfizerem as regras).
-- Teste com chave inválida: coleta Failed e sem nova indenização.
-- Consultas SQL do Postgres com data, run_id, JSON de coleta e decisões persistidas.
 
 ## Testes de regras
 =======
 ## Auditoria PostgreSQL
->>>>>>> Stashed changes
+
 
 ```powershell
 docker exec -it calango-postgres psql -U prefect -d prefect -c "SELECT run_id, data_referencia, status, total, falhas FROM coleta ORDER BY criado_em DESC;"
