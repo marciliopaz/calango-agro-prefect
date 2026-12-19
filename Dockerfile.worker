@@ -1,0 +1,5 @@
+FROM prefecthq/prefect:3.7.6-python3.12
+WORKDIR /opt/prefect
+RUN pip install --no-cache-dir 'requests>=2.31,<3' 'psycopg2-binary>=2.9,<3'
+COPY flows/ /opt/prefect/flows/
+COPY carteira.csv deploy.py /opt/prefect/

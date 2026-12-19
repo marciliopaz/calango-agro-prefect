@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: calango-postgres
+    environment:
+      POSTGRES_USER: prefect
+      POSTGRES_PASSWORD: prefect_local_dev
+      POSTGRES_DB: prefect
+    volumes:
+      - calango_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U prefect -d prefect']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [calango]
+  prefect-server:
+    image: prefecthq/prefect:3.7.6-python3.12
+    container_name: calango-server
+    command: prefect server start --host 0.0.0.0
+    ports: ['4200:4200']
+    environment:
+      PREFECT_API_DATABASE_CONNECTION_URL: postgresql+asyncpg://prefect:prefect_local_dev@postgres:5432/prefect
+      PREFECT_SERVER_API_HOST: 0.0.0.0
+      PREFECT_UI_API_URL: http://localhost:4200/api
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [calango]
+    restart: unless-stopped
+  prefect-init:
+    image: prefecthq/prefect:3.7.6-python3.12
+    environment:
+      PREFECT_API_URL: http://prefect-server:4200/api
+    command: >-
+      bash -c 'until python -c "import urllib.request; urllib.request.urlopen(\"http://prefect-server:4200/api/health\", timeout=3)"; do sleep 3; done;
+      prefect work-pool create calango-pool --type process || true'
+    depends_on: [prefect-server]
+    networks: [calango]
+networks:
+  calango:
+    name: calango-net
+volumes:
+  calango_pg:

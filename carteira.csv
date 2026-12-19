@@ -1,0 +1,7 @@
+apolice_id,municipio,latitude,longitude,cultura,limite_chuva_mm,valor_segurado,fator
+EX-001,Belo Horizonte,-19.9167,-43.9345,milho,150,20000,0.25
+EX-002,Belo Horizonte,-19.9167,-43.9345,feijao,120,15000,0.30
+EX-003,Uberlandia,-18.9186,-48.2772,soja,130,30000,0.20
+EX-004,Montes Claros,-16.7286,-43.8578,milho,140,25000,0.40
+EX-005,Juiz de Fora,-21.7642,-43.3503,cafe,120,18000,0.25
+EX-006,Uberaba,-19.7472,-47.9381,soja,140,22000,0.20

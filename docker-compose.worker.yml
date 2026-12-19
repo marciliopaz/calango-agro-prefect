@@ -1,0 +1,15 @@
+services:
+  prefect-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      PREFECT_API_URL: http://prefect-server:4200/api
+      AUDIT_DATABASE_URL: postgresql://prefect:prefect_local_dev@postgres:5432/prefect
+    command: prefect worker start --pool calango-pool --type process
+    networks: [calango]
+    restart: unless-stopped
+networks:
+  calango:
+    external: true
+    name: calango-net
