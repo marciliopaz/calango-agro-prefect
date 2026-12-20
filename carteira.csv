@@ -1,4 +1,4 @@
-apolice,municipio,uf,latitude,longitude,cultura,limite_chuva_mm,valor_segurado,fator
+apolice_id,municipio,uf,latitude,longitude,cultura,limite_chuva_mm,valor_segurado,fator
 AGR-0001,Uberlândia,MG,-18.9186,-48.2772,soja,180,180000,0.4
 AGR-0002,Uberlândia,MG,-18.9186,-48.2772,milho,150,95000,0.35
 AGR-0003,Uberaba,MG,-19.7472,-47.9381,cana-de-açúcar,170,240000,0.3
